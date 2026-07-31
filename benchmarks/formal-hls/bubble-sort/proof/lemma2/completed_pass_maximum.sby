@@ -1,0 +1,16 @@
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal -sv completed_pass_maximum.sv bubble_sort_top_flow_control_loop_pipe_sequential_init.v bubble_sort_top_bubble_sort_top_Pipeline_VITIS_LOOP_56_2.v
+prep -top child_formal_top
+
+[files]
+completed_pass_maximum.sv
+../child_harness.svh
+../../rtl/bubble_sort_top_flow_control_loop_pipe_sequential_init.v
+../../rtl/bubble_sort_top_bubble_sort_top_Pipeline_VITIS_LOOP_56_2.v

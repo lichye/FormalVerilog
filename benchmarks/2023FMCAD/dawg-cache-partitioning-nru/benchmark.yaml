@@ -1,0 +1,67 @@
+schema_version: 1
+id: dawg-cache-partitioning-nru
+title: DAWG NRU Cache Partitioning
+paper_id: 2023FMCAD
+
+origin:
+  kind: handwritten-verilog
+  repository: https://github.com/lichye/sec_resource_partitioning
+  revision: 7bfbc4b6dabe87bad6a7946bf62da6cacd7be6af
+  original_path: DAWG
+
+design:
+  language: verilog
+  top: cacheline
+  variant: nru
+
+verification:
+  harness_top: cacheline_formal
+  final_property: attacker_hit_observation_is_noninterfering
+  property_style: named-signal-module-scope-sva
+  environment_constraints:
+    - choice_is_valid_during_initialization
+    - attacker_partition_is_nonempty
+    - attacker_switch_uses_attacker_partition
+    - first_nonattacker_partition_is_nonempty_and_disjoint
+    - second_nonattacker_partition_is_nonempty_and_disjoint
+    - compared_attacker_addresses_are_equal
+  task:
+    method: k-induction
+    depth: 10
+    strengthening: none
+    status: unknown
+    base_case: pass
+    induction: failed-to-close
+  proof:
+    method: k-induction
+    depth: 10
+    engine: smtbmc
+    solver: boolector
+    strategy: prove-invariant-bundle-then-assume-for-final-property
+    tasks:
+      - id: lemma0
+        asserts: strengthening_signals
+        assumes: environment_constraints
+        status: proved
+      - id: attacker_hit_observation_is_noninterfering
+        asserts:
+          - attacker_hit_observation_is_noninterfering
+        assumes:
+          - environment_constraints
+          - strengthening_signals
+        depends_on:
+          - lemma0
+        status: proved
+    strengthening_signals:
+      - attacker_owns_active_policy_partition
+      - nonattacker_partition_is_disjoint
+      - attacker_allocation_is_equal
+      - attacker_cache_data_is_equal
+      - active_policy_partition_is_nonempty
+      - attacker_nru_metadata_is_equal
+    status: proved
+
+license:
+  rtl: NOASSERTION
+  proof: NOASSERTION
+  note: The source repository contains no license file; resolve before public release.

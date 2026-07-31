@@ -1,0 +1,36 @@
+schema_version: 1
+id: array-madd
+title: Array Multiply-Add
+collection: formal-hls
+
+origin:
+  kind: vitis-hls-generated-verilog
+  original_path: benchmarks/array_madd-hls
+
+design:
+  language: verilog
+  memory_interface: bram
+
+verification:
+  property_style: named-signal-labeled-sva
+  final_property: selected_final_value_is_correct_signal
+  task:
+    method: k-induction
+    depth: configured-in-property.sby
+    strengthening: none
+  proof:
+    method: k-induction
+    depth: configured-per-task
+    engine: smtbmc
+    solver: configured-per-task
+    status: proved-under-trusted-contracts
+    trust:
+      - proof/trust/memory_contract.svh
+      - proof/trust/completion_contract.svh
+    tasks:
+      - layer: lemma0
+        depends_on: [trust/memory-contract]
+        role: prove-three-frama-c-loop-invariants
+      - layer: property
+        depends_on: [lemma0, trust/completion-contract]
+        role: prove-final-correctness

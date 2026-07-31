@@ -1,0 +1,18 @@
+[options]
+mode prove
+depth 12
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal -DFORMAL create_multiples_of_two.v
+read -formal create_multiples_of_two_flow_control_loop_pipe.v
+read -formal -sv -DFORMAL property.sv
+prep -top formal_top
+
+[files]
+property.sv
+formal_harness.svh
+../rtl/create_multiples_of_two.v
+../rtl/create_multiples_of_two_flow_control_loop_pipe.v

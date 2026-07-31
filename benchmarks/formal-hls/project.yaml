@@ -1,0 +1,15 @@
+schema_version: 1
+id: formal-hls
+title: Formal Verification of HLS-Generated RTL
+origin:
+  repository: /home/magna/Projects/research/formal-hls
+toolchain:
+  hls: Vitis HLS 2025.1
+  formal: SymbiYosys and Yosys k-induction
+cases:
+  - array-madd
+  - reverse-symbols
+  - create-multiples-of-two
+  - binarysearch-iter
+  - bubble-sort
+  - exchange-sort

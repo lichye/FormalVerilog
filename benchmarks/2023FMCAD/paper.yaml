@@ -1,0 +1,17 @@
+schema_version: 1
+id: 2023FMCAD
+title: Modelling and Verification of Security-Oriented Resource Partitioning Schemes
+authors:
+  - Adwait Godbole
+  - Leiqi Ye
+  - Yatin A. Manerkar
+  - Sanjit A. Seshia
+venue: Formal Methods in Computer-Aided Design
+venue_short: FMCAD
+year: 2023
+pages: 268-273
+doi: 10.34727/2023/isbn.978-3-85448-060-0_35
+artifact_repository: https://github.com/lichye/sec_resource_partitioning
+benchmarks:
+  - dawg-cache-partitioning-plru
+  - dawg-cache-partitioning-nru

@@ -1,0 +1,18 @@
+[options]
+mode prove
+depth 16
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal -DFORMAL binarysearch_iter.v
+read -formal binarysearch_iter_flow_control_loop_pipe.v
+read -formal -sv -DFORMAL property.sv
+prep -top formal_top
+
+[files]
+property.sv
+formal_harness.svh
+../rtl/binarysearch_iter.v
+../rtl/binarysearch_iter_flow_control_loop_pipe.v

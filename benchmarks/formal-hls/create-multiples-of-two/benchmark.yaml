@@ -1,0 +1,33 @@
+schema_version: 1
+id: create-multiples-of-two
+title: Create Multiples of Two
+collection: formal-hls
+
+origin:
+  kind: vitis-hls-generated-verilog
+  original_path: benchmarks/create_multiples_of_two-hls
+
+design:
+  language: verilog
+  memory_interface: bram
+
+verification:
+  property_style: named-signal-labeled-sva
+  final_property: selected_final_value_is_correct_signal
+  method: k-induction
+  engine: smtbmc
+  status: proved
+  proof_layers:
+    - id: lemma0
+      proves: [hardware_structure]
+    - id: lemma1
+      proves: [loop_bound, write_order, write_data, completion_alignment]
+    - id: lemma2
+      proves: [processed_prefix, full_completion_boundary]
+    - id: property
+      proves: [selected_final_value_is_correct]
+
+license:
+  rtl: NOASSERTION
+  proof: NOASSERTION
+  note: Resolve licensing before public release.

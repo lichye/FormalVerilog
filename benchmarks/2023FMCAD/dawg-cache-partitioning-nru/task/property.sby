@@ -1,0 +1,15 @@
+[options]
+mode prove
+depth 10
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal -sv -DINVARIANTS cacheline_consts.vh cacheline_nru.v property.sv
+prep -top cacheline_formal
+
+[files]
+../rtl/cacheline_consts.vh
+../rtl/cacheline_nru.v
+property.sv

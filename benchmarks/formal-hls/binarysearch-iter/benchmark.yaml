@@ -1,0 +1,33 @@
+schema_version: 1
+id: binarysearch-iter
+title: Iterative Binary Search
+collection: formal-hls
+
+origin:
+  kind: vitis-hls-generated-verilog
+  original_path: benchmarks/binarysearch_iter-hls
+
+design:
+  language: verilog
+  memory_interface: bram
+
+verification:
+  property_style: named-signal-labeled-sva
+  final_property: final_result_matches_membership_signal
+  method: k-induction
+  engine: smtbmc
+  status: proved
+  proof_layers:
+    - id: lemma0
+      proves: [hardware_structure]
+    - id: lemma1
+      proves: [bram_read_history, search_interval_bounds]
+    - id: lemma2
+      proves: [lower_exclusion, upper_exclusion, completion_reason]
+    - id: property
+      proves: [final_result_matches_membership]
+
+license:
+  rtl: NOASSERTION
+  proof: NOASSERTION
+  note: Resolve licensing before public release.

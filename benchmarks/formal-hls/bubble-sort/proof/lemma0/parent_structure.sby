@@ -1,0 +1,17 @@
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal -sv -D FORMAL parent_structure.sv bubble_sort_top_flow_control_loop_pipe_sequential_init.v bubble_sort_top_bubble_sort_top_Pipeline_VITIS_LOOP_56_2.v bubble_sort_top.v
+prep -top parent_formal_top
+
+[files]
+parent_structure.sv
+../parent_harness.svh
+../../rtl/bubble_sort_top_flow_control_loop_pipe_sequential_init.v
+../../rtl/bubble_sort_top_bubble_sort_top_Pipeline_VITIS_LOOP_56_2.v
+../../rtl/bubble_sort_top.v

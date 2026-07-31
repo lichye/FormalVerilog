@@ -1,0 +1,18 @@
+[options]
+mode prove
+depth 12
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal -DFORMAL reverse_symbols.v
+read -formal reverse_symbols_flow_control_loop_delay_pipe.v
+read -formal -sv -DFORMAL property.sv
+prep -top formal_top
+
+[files]
+property.sv
+formal_harness.svh
+../rtl/reverse_symbols.v
+../rtl/reverse_symbols_flow_control_loop_delay_pipe.v

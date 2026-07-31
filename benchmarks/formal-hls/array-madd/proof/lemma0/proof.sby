@@ -1,0 +1,18 @@
+[options]
+mode prove
+depth 24
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal -sv -D FORMAL property.sv array_madd_top.v array_madd_top_mul_32s_32s_32_5_1.v array_madd_top_flow_control_loop_delay_pipe.v
+prep -top formal_top
+
+[files]
+property.sv
+../formal_harness.svh
+../trust/memory_contract.svh
+../../rtl/array_madd_top.v
+../../rtl/array_madd_top_mul_32s_32s_32_5_1.v
+../../rtl/array_madd_top_flow_control_loop_delay_pipe.v

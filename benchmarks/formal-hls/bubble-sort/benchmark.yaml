@@ -1,0 +1,50 @@
+schema_version: 1
+id: bubble-sort
+title: Bubble Sort
+collection: formal-hls
+
+origin:
+  kind: vitis-hls-generated-verilog
+  original_path: benchmarks/bubble_sort-hls
+
+design:
+  language: verilog
+  memory_interface: bram
+
+verification:
+  property_style: named-signal-labeled-sva
+  final_property: final_sortedness_signal
+  method: k-induction
+  engine: smtbmc
+  solver: boolector
+  status: proved
+  proof_layers:
+    - id: lemma0
+      proves:
+        - six_framac_invariants_in_isolation
+        - child_hardware_structure
+        - parent_hardware_structure
+    - id: lemma1
+      proves:
+        - pipeline_address_alignment
+        - running_maximum
+        - old_suffix_frame
+        - old_suffix_sorted
+    - id: lemma2
+      proves:
+        - completed_pass_maximum
+        - fresh_read_partition
+        - active_prefix_bound
+    - id: lemma3
+      proves: [completed_prefix_below_old_suffix]
+    - id: lemma4
+      proves: [one_pass_child_contract]
+    - id: lemma5
+      proves: [parent_outer_loop_invariant]
+    - id: property
+      proves: [completed_array_is_sorted]
+
+license:
+  rtl: NOASSERTION
+  proof: NOASSERTION
+  note: Resolve licensing before public release.

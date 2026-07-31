@@ -1,0 +1,17 @@
+[options]
+mode prove
+depth 16
+[engines]
+smtbmc bitwuzla
+[script]
+read -formal -DFORMAL exchange_sort_exchange_sort_Pipeline_VITIS_LOOP_45_2.v
+read -formal exchange_sort_flow_control_loop_pipe_sequential_init.v
+read -formal -DFORMAL exchange_sort.v
+read -formal -sv -DFORMAL property.sv
+prep -top parent_formal_top
+[files]
+property.sv
+../parent_harness.svh
+../../rtl/exchange_sort.v
+../../rtl/exchange_sort_exchange_sort_Pipeline_VITIS_LOOP_45_2.v
+../../rtl/exchange_sort_flow_control_loop_pipe_sequential_init.v
